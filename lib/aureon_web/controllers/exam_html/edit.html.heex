@@ -1,0 +1,8 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Edit Exam {@exam.id}
+    <:subtitle>Use this form to manage exam records in your database.</:subtitle>
+  </.header>
+
+  <.exam_form changeset={@changeset} action={~p"/exams/#{@exam}"} return_to={~p"/exams"} />
+</Layouts.app>

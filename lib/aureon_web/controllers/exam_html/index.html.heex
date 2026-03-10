@@ -1,0 +1,26 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Listing Exams
+    <:actions>
+      <.button href={~p"/exams/new"}>
+        <.icon name="hero-plus" /> New Exam
+      </.button>
+    </:actions>
+  </.header>
+
+  <.table id="exams" rows={@exams} row_click={&JS.navigate(~p"/exams/#{&1}")}>
+    <:col :let={exam} label="Title">{exam.title}</:col>
+    <:col :let={exam} label="Description">{exam.description}</:col>
+    <:action :let={exam}>
+      <div class="sr-only">
+        <.link navigate={~p"/exams/#{exam}"}>Show</.link>
+      </div>
+      <.link navigate={~p"/exams/#{exam}/edit"}>Edit</.link>
+    </:action>
+    <:action :let={exam}>
+      <.link href={~p"/exams/#{exam}"} method="delete" data-confirm="Are you sure?">
+        Delete
+      </.link>
+    </:action>
+  </.table>
+</Layouts.app>

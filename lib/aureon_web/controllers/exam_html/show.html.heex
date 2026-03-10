@@ -1,0 +1,19 @@
+<Layouts.app flash={@flash}>
+  <.header>
+    Exam {@exam.id}
+    <:subtitle>This is a exam record from your database.</:subtitle>
+    <:actions>
+      <.button navigate={~p"/exams"}>
+        <.icon name="hero-arrow-left" />
+      </.button>
+      <.button variant="primary" navigate={~p"/exams/#{@exam}/edit?return_to=show"}>
+        <.icon name="hero-pencil-square" /> Edit exam
+      </.button>
+    </:actions>
+  </.header>
+
+  <.list>
+    <:item title="Title">{@exam.title}</:item>
+    <:item title="Description">{@exam.description}</:item>
+  </.list>
+</Layouts.app>
